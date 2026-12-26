@@ -19,9 +19,9 @@
       },
       "artifact": {
         "name": "jackiez_carlife_review@0.4.11.tgz",
-        "size": 24529,
-        "sha256": "78927299db36690f717d28f452a1612ef81dcdd447f72e208eb48022e0d492bc",
-        "url": "https://github.com/JackieZ123430/mgu-carlife-plus/releases/download/v0.4.11/jackiez_carlife_review@0.4.11.tgz"
+        "size": 24512,
+        "sha256": "432fa5573aef9614db1a3220b3bedba9903a844bc565c3ddaafb0b2d5ed817ca",
+        "url": "https://github.com/KayipCheung/mgu-carlife-plus/releases/download/v0.4.11-audio-autoconnect.1/jackiez_carlife_review@0.4.11.tgz"
       }
     },
     {
@@ -43,9 +43,9 @@
       },
       "artifact": {
         "name": "jackiez-carlife-receiver@0.4.11.tgz",
-        "size": 78117,
-        "sha256": "9c19c44dd7da54d25b63485846b6403d865cb39769cd979ed05d15fc6b359708",
-        "url": "https://github.com/JackieZ123430/mgu-carlife-plus/releases/download/v0.4.11/jackiez-carlife-receiver@0.4.11.tgz"
+        "size": 79068,
+        "sha256": "98a8287409d35ebeb48a491700e6d4b9b508be31f3a1017b3ba51c68341a6509",
+        "url": "https://github.com/KayipCheung/mgu-carlife-plus/releases/download/v0.4.11-audio-autoconnect.1/jackiez-carlife-receiver@0.4.11.tgz"
       }
     }
   ]

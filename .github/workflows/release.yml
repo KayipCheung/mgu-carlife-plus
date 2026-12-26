@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify source and payload
+        run: python3 tools/check-store-build.py
+      - name: Pack release artifacts
+        run: |
+          python3 tools/pack-fix-release.py \
+            --owner "${GITHUB_REPOSITORY_OWNER}" \
+            --repo "${GITHUB_REPOSITORY#*/}" \
+            --tag "${GITHUB_REF_NAME}"
+      - name: Verify branch/release parity
+        run: python3 tools/check-store-build.py --release-dir dist
+      - name: Publish GitHub Release
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            dist/jackiez_carlife_review@*.tgz \
+            dist/jackiez-carlife-receiver@*.tgz \
+            dist/*-usb.zip \
+            dist/catalog.json \
+            dist/SHA256SUMS \
+            --title "$GITHUB_REF_NAME" \
+            --notes-file fork-audio-autoconnect/RELEASE_NOTES.md
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

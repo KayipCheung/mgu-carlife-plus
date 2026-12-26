@@ -26,7 +26,7 @@
     {
       "path": "payload-manifest.json",
       "mode": "0644",
-      "sha256": "47156f03e06919f9be685cbc7790d3300d26ce0e9145f9ea76077973c1adc3db"
+      "sha256": "2b4b2a1b57c8ce639d87d143e3f3c6cface6829a9bfd7a97283728e752e5529b"
     },
     {
       "path": "payload/app-socket.js",
