@@ -2,7 +2,33 @@
 
 [简体中文](README.md)
 
-> **Fork changes**: `main` stays in sync with upstream `JackieZ123430/mgu-carlife-plus` (0.4.15) with no local code changes. The two fixes (CarLife audio route recovery v7 + automatic Wi-Fi connection on entering the car) live on branch [`audio-autoconnect-v0.4.11`](https://github.com/KayipCheung/mgu-carlife-plus/tree/audio-autoconnect-v0.4.11); select that channel in MGU Store after adding source `KayipCheung/mgu-carlife-plus`. See [FORK.md](FORK.md).
+## Fork changes (KayipCheung)
+
+Forked from [`JackieZ123430/mgu-carlife-plus`](https://github.com/JackieZ123430/mgu-carlife-plus). This fork contains **two** incremental fixes for real-car issues; everything else matches upstream. Also available as [FORK.md](FORK.md).
+
+- **Default branch `main`**: kept in sync with upstream (0.4.15, `64a84f3`), **no local code changes**, so upstream updates stay easy to pull.
+- **Fix branch [`audio-autoconnect-v0.4.11`](https://github.com/KayipCheung/mgu-carlife-plus/tree/audio-autoconnect-v0.4.11)** (`9269bba`), based on upstream v0.4.11 (`fa961dc`), carries both fixes. Full changelog: [`fork-audio-autoconnect/CHANGES.md`](https://github.com/KayipCheung/mgu-carlife-plus/blob/audio-autoconnect-v0.4.11/fork-audio-autoconnect/CHANGES.md).
+
+### 1. CarLife audio route recovery v7 (silence after track switch / pause)
+
+- Symptom: the phone keeps streaming PCM while the head unit drops every sample with `OEM_MUSIC_SOURCE = DISCONNECTED` (`drop=route`); audio goes silent after switching tracks or pausing until `carlife.service` is restarted.
+- Root cause: v1–v6 actively called `Manager::disconnect(1)` / `Manager::start(1)`, racing the OEM SOME/IP `AudioManager` state machine and locking it at `1 -> 1`.
+- Fix: `receiver/native/factory-bridge.c` + prebuilt `receiver/prebuilt/payload/factory-bridge.so` (29,608 B, sha256 `fc468dd6ad06b246be6993d558d0718f8b6968e4879e2294478391991bcc0400`) remove all active `disconnect`/`start` calls, add a 6 s `0x10026` focus-loss grace period, and only perform a throttled (5 s) pure `Manager::connect(1)` recovery.
+
+### 2. Automatic connection on entering the car (Wi-Fi discovery fallback)
+
+- Symptom: `phone === null` returns immediately while waiting for BMW Bluetooth pairing, and the direct-retry interval was 30 s.
+- Fix (in both `receiver/src/` and `receiver/prebuilt/payload/`): `native-menu-runtime.js` falls back to Wi-Fi UDP 7999 discovery when `phone === null`; `carlife-auto-reconnect.js` lowers `directRetryMs` from `30000` to `4000`. Both sha manifests are updated; `tools/check-store-build.py` and `receiver/tests/session.test.js` pass.
+
+### Installing the fixed build
+
+1. In MGU Store open "Settings → Add source" and enter `KayipCheung/mgu-carlife-plus`.
+2. Select channel **`audio-autoconnect-v0.4.11`** (not `main`, which is unmodified upstream 0.4.15).
+3. Refresh and install "百度 CarLife（无线）".
+
+To apply only these two fixes to an existing upstream receiver, use `deploy-audio-v7.sh` / `deploy-auto-connect.sh` from `fork-audio-autoconnect/` on the fix branch (`MGU_HOST` / `MGU_SSH_KEY` via env, with backup, sha check and rollback). Upstream 0.4.14 / 0.4.15 still lacks both fixes. Upstream authorship and **GPL-3.0-only** ([LICENSE](LICENSE)) are preserved.
+
+---
 
 > **0.4.14 · Bluetooth audio** · [Release notes](docs/releases/0.4.14.md). The 03/22 G20 owner confirmed automatic connection on 0.4.13. A manual Bluetooth audio action is now available on the connected screen.
 
