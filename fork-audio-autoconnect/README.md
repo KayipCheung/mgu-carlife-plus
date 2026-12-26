@@ -6,4 +6,4 @@
 2. `native-menu-runtime.js` Wi-Fi UDP 7999 发现回退 + `carlife-auto-reconnect.js` `directRetryMs = 4000`。
 
 两份 sha 清单已同步；详细记录见 [CHANGES.md](CHANGES.md)。
-上游仓库与许可证见根目录 `LICENSE` / `README.upstream.md`（GPL-3.0-only，JackieZ123430）。
+上游仓库与许可证见根目录 `LICENSE` / `README.md`（GPL-3.0-only，JackieZ123430）。
