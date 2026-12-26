@@ -2,6 +2,8 @@
 
 [简体中文](README.md)
 
+> **Fork changes**: `main` stays in sync with upstream `JackieZ123430/mgu-carlife-plus` (0.4.15) with no local code changes. The two fixes (CarLife audio route recovery v7 + automatic Wi-Fi connection on entering the car) live on branch [`audio-autoconnect-v0.4.11`](https://github.com/KayipCheung/mgu-carlife-plus/tree/audio-autoconnect-v0.4.11); select that channel in MGU Store after adding source `KayipCheung/mgu-carlife-plus`. See [FORK.md](FORK.md).
+
 > **0.4.14 · Bluetooth audio** · [Release notes](docs/releases/0.4.14.md). The 03/22 G20 owner confirmed automatic connection on 0.4.13. A manual Bluetooth audio action is now available on the connected screen.
 
 ## Connect your phone

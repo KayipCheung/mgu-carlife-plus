@@ -2,6 +2,8 @@
 
 [English](README.en.md)
 
+> **本 Fork 改动说明**：`main` 与上游 `JackieZ123430/mgu-carlife-plus` 同步（0.4.15），不含本地改动。仅包含两项实车修复（CarLife 切歌/暂停后音源修复 v7 + 上车 Wi-Fi 自动连接）的分支为 [`audio-autoconnect-v0.4.11`](https://github.com/KayipCheung/mgu-carlife-plus/tree/audio-autoconnect-v0.4.11)，MGU Store 添加来源 `KayipCheung/mgu-carlife-plus` 后请选该频道。详见 [FORK.md](FORK.md)。
+
 > **0.4.14 · 蓝牙音频** · [更新说明](docs/releases/0.4.14.md)。03/22 G20 车主已反馈 0.4.13 能自动连接。连接后仍无声时，在已连接页面点「切换到手机蓝牙音频」。
 
 ## 连接方法
